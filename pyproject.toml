@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.sam_github_info.metadata]
+type = "agent"
+
+[project]
+name = "sam_github_info"
+version = "0.1.0"
+authors = [
+  { name="Jim Sanders", email="jim-sanders@users.noreply.github.com" },
+]
+description = "A Solace Agent Mesh plugin that provides GitHub repository information including repo metadata, recent commits, and issue search."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests==2.32.3",
+    "PyYAML==6.0.2"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sam_github_info"]
+src-path = "src"
+
+[tool.hatch.build.targets.wheel.force-include]
+"config.yaml" = "sam_github_info/config.yaml"
+"README.md" = "sam_github_info/README.md"
+"pyproject.toml" = "sam_github_info/pyproject.toml"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "--tb=short --strict-markers --disable-warnings -p pytest_asyncio"
+markers = []
+
+[tool.hatch.envs.hatch-test]
+dependencies = [
+  "pytest-asyncio",
+  "pytest>=8.0.0",
+  "pytest-mock>=3.0.0",
+  "pytest-cov>=4.0.0",
+]
